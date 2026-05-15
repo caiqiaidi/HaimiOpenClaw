@@ -27,19 +27,11 @@ jobs:
           gradle wrapper --gradle-version 8.11.1
           chmod +x gradlew
 
-      - name: Install Android SDK
-        run: |
-          # 安装 cmdline-tools
-          mkdir -p $ANDROID_HOME/cmdline-tools
-          cd /tmp
-          curl -o cmdline-tools.zip -sL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
-          unzip -q cmdline-tools.zip
-          mkdir -p $ANDROID_HOME/cmdline-tools/latest
-          mv cmdline-tools/* $ANDROID_HOME/cmdline-tools/latest/
-          rm cmdline-tools.zip
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root=$ANDROID_HOME "platforms;android-34" "build-tools;34.0.0" 2>&1 | tail -5
-        env:
-          ANDROID_HOME: /usr/local/lib/android/sdk
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept licenses
+        run: yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses || true
 
       - name: Build Debug APK (unsigned)
         run: ./gradlew assembleDebug
