@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">海米</string>
+    <string name="settings_title">连接设置</string>
+    <string name="server_url_label">服务器地址</string>
+    <string name="server_url_hint">例如 192.168.1.100:41735</string>
+    <string name="password_label">访问密码</string>
+    <string name="password_hint">输入密码</string>
+    <string name="btn_connect">连接</string>
+    <string name="btn_save">保存</string>
+    <string name="btn_disconnect">断开</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_reload">刷新</string>
+    <string name="status_connecting">正在连接…</string>
+    <string name="status_connected">已连接</string>
+    <string name="status_disconnected">未连接</string>
+    <string name="error_empty_url">请输入服务器地址</string>
+    <string name="error_empty_password">请输入访问密码</string>
+    <string name="error_connection_failed">连接失败，请检查地址和密码</string>
+    <string name="error_auth_failed">密码错误</string>
+    <string name="toast_saved">设置已保存</string>
+</resources>

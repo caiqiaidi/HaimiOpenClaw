@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.HaimiOpenClaw" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#58a6ff</item>
+        <item name="colorOnPrimary">#0d1117</item>
+        <item name="colorPrimaryContainer">#1f3a5f</item>
+        <item name="colorOnPrimaryContainer">#79c0ff</item>
+        <item name="colorSecondary">#3fb950</item>
+        <item name="colorOnSecondary">#0d1117</item>
+        <item name="android:colorBackground">#0d1117</item>
+        <item name="colorSurface">#161b22</item>
+        <item name="colorOnSurface">#e6edf3</item>
+        <item name="colorOnSurfaceVariant">#8b949e</item>
+        <item name="android:statusBarColor">#0d1117</item>
+        <item name="android:navigationBarColor">#0d1117</item>
+    </style>
+</resources>

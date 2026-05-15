@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#0d1117"
+        android:pathData="M54,54m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0" />
+    <!-- Lobster emoji as simple shapes -->
+    <path
+        android:fillColor="#58a6ff"
+        android:pathData="M54,30 C42,30 34,38 34,48 C34,52 36,56 38,58 L34,66 L40,62 C42,64 46,65 50,65 L50,72 L58,72 L58,65 C62,65 66,64 68,62 L74,66 L70,58 C72,56 74,52 74,48 C74,38 66,30 54,30z" />
+    <!-- Eyes -->
+    <circle cx="46" cy="44" r="3" android:fillColor="#0d1117" />
+    <circle cx="62" cy="44" r="3" android:fillColor="#0d1117" />
+    <!-- Claws -->
+    <path
+        android:fillColor="#58a6ff"
+        android:strokeColor="#58a6ff"
+        android:strokeWidth="2"
+        android:pathData="M30,46 L24,42 M30,50 L22,50 M30,54 L24,58" />
+    <path
+        android:fillColor="#58a6ff"
+        android:strokeColor="#58a6ff"
+        android:strokeWidth="2"
+        android:pathData="M78,46 L84,42 M78,50 L86,50 M78,54 L84,58" />
+    <!-- Tail -->
+    <path
+        android:fillColor="#79c0ff"
+        android:pathData="M54,68 L50,76 L58,76z" />
+</vector>
