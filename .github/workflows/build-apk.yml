@@ -22,32 +22,25 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Generate Gradle Wrapper
+      - name: Build APK
         run: |
+          # 生成 Gradle wrapper (CI 上 gradle 命令由 setup-gradle 提供)
           gradle wrapper --gradle-version 8.11.1
           chmod +x gradlew
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+          # Set ANDROID_HOME (Ubuntu runner default)
+          export ANDROID_HOME=/usr/local/lib/android/sdk
+          echo "ANDROID_HOME=$ANDROID_HOME"
 
-      - name: Accept licenses
-        run: yes | $ANDROID_HOME/tools/bin/sdkmanager --licenses || true
+          # 如果缺少 platform，通过 sdkmanager 安装
+          if [ ! -d "$ANDROID_HOME/platforms/android-34" ]; then
+            echo "Installing Android SDK platform 34..."
+            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" 2>&1 | tail -5
+          fi
 
-      - name: Build Debug APK (unsigned)
-        run: ./gradlew assembleDebug
-
-      - name: Build Release APK
-        run: ./gradlew assembleRelease
-
-      - name: Sign Release APK (if signing key configured)
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: ${{ secrets.KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-        continue-on-error: true
+          # Build
+          ./gradlew assembleDebug
+          ./gradlew assembleRelease
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
